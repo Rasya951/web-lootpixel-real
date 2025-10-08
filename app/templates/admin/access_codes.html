@@ -1,0 +1,17 @@
+<!-- templates/admin/access_codes.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kode Akses</title>
+</head>
+<body>
+  <h1>Kode Akses untuk {{ product.name }}</h1>
+  <ul>
+    {% for code in codes %}
+      <li>{{ code.code }}</li>
+    {% endfor %}
+  </ul>
+  <a href="{{ url_for('admin.dashboard') }}">⬅️ Kembali ke Dashboard</a>
+</body>
+</html>

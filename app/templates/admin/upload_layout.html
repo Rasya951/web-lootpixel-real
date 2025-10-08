@@ -1,0 +1,35 @@
+{# templates/admin/upload_layout.html #}
+{% extends "base.html" %}
+{% block title %}Upload Layout | Loot Pixel{% endblock %}
+
+{% block content %}
+<h2>Upload Layout Template</h2>
+
+<form method="POST" enctype="multipart/form-data">
+  <label>Jenis Layout:</label>
+  <select name="layout_type" required>
+    <option value="weekly">Weekly</option>
+    <option value="daily">Daily</option>
+  </select><br><br>
+
+  <label>Nama Opsi (contoh: boxed, hourly):</label>
+  <input type="text" name="option_name" required><br><br>
+
+  <label>Upload PDF Layout:</label>
+  <input type="file" name="pdf_file" accept=".pdf" required><br><br>
+
+  <button type="submit">Upload</button>
+</form>
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <ul>
+      {% for message in messages %}
+        <li>{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+
+<a href="{{ url_for('admin.dashboard') }}">← Kembali ke Dashboard</a>
+{% endblock %}

@@ -1,0 +1,42 @@
+<!-- templates/admin/edit_product.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Produk</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      max-width: 600px;
+      margin: auto;
+    }
+    label {
+      font-weight: bold;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      margin-bottom: 15px;
+      box-sizing: border-box;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Edit Produk</h1>
+  <form method="POST">
+    <label for="name">Nama Produk:</label>
+    <input type="text" id="name" name="name" value="{{ product.name }}" required>
+
+    <label for="description">Deskripsi:</label>
+    <textarea id="description" name="description" rows="5" required>{{ product.description }}</textarea>
+
+    <button type="submit">Simpan Perubahan</button>
+  </form>
+</body>
+</html>

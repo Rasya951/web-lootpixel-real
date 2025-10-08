@@ -1,0 +1,34 @@
+{% extends 'admin/base.html' %}
+
+{% block content %}
+  <h2>Upload Layout PDF (Hyperlink)</h2>
+
+  <form method="POST" enctype="multipart/form-data">
+    <div>
+      <label for="layout_type">Tipe Layout:</label>
+      <select name="layout_type" id="layout_type" required>
+        <option value="">-- Pilih --</option>
+        <option value="weekly">Weekly</option>
+        <option value="daily">Daily</option>
+      </select>
+    </div>
+
+    <div style="margin-top: 15px;">
+      <label for="layout_name">Nama Layout:</label>
+      <input type="text" name="layout_name" id="layout_name" placeholder="Contoh: boxed" required>
+    </div>
+
+    <div style="margin-top: 15px;">
+      <label for="pdf_file">File PDF:</label>
+      <input type="file" name="pdf_file" id="pdf_file" accept=".pdf" required>
+    </div>
+
+    <div style="margin-top: 25px;">
+      <button type="submit">Upload & Ekstrak Hyperlink</button>
+    </div>
+  </form>
+
+  <p style="margin-top: 30px; font-size: 0.9em; color: #888;">
+    File PDF akan disimpan dan semua hyperlink di dalamnya akan otomatis diekstrak ke database.
+  </p>
+{% endblock %}

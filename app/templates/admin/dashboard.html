@@ -1,0 +1,54 @@
+<!-- === dashboard.html === -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard Admin</title>
+</head>
+<body>
+  <h1>Dashboard Produk</h1>
+
+  <a href="{{ url_for('admin.upload_product') }}">Upload Produk Baru</a>
+
+  <table border="1" cellpadding="5">
+    <tr>
+      <th>ID</th>
+      <th>Nama</th>
+      <th>Deskripsi</th>
+      <th>PDF</th>
+      <th>Dibuat</th>
+      <th>Aksi</th>
+    </tr>
+    {% for product in products %}
+    <tr>
+      <td>{{ product.product_id }}</td>
+      <td>{{ product.name }}</td>
+      <td>{{ product.description }}</td>
+      <td>
+        {% if product.pdf_filename %}
+          <a href="{{ url_for('static', filename='pdfs/' + product.pdf_filename) }}" target="_blank">🔍 Preview</a>
+        {% else %}
+          <span style="color: gray;">(Belum ada PDF)</span>
+        {% endif %}
+      </td>
+      <td>{{ product.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+      <td>
+        <!-- Tombol Edit & Hapus -->
+        <form method="POST" action="{{ url_for('admin.delete_product', product_id=product.product_id) }}" onsubmit="return confirm('Yakin ingin hapus?')">
+          <a href="{{ url_for('admin.edit_product', product_id=product.product_id) }}">Edit</a> |
+          <button type="submit">Hapus</button>
+        </form>
+
+        <!-- Tombol Reset Kode -->
+        <form method="POST" action="{{ url_for('admin.reset_codes', product_id=product.product_id) }}" onsubmit="return confirm('Reset semua kode akses produk ini?')">
+          <button type="submit">Reset Kode</button>
+        </form>
+
+        <!-- Tombol Lihat Kode Akses -->
+        <a href="{{ url_for('admin.access_codes', product_id=product.product_id) }}">Lihat Kode Akses</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>

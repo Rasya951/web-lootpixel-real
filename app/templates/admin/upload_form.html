@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Upload Produk Planner</title>
+</head>
+<body>
+  <h1>Upload Produk Planner</h1>
+  <form method="POST" enctype="multipart/form-data">
+    <label>Nama Produk:</label><br>
+    <input type="text" name="name" required><br><br>
+
+    <label>Product ID (angka unik):</label><br>
+    <input type="number" name="product_id" required><br><br>
+
+    <label>Deskripsi:</label><br>
+    <textarea name="description" required></textarea><br><br>
+
+    <label>Jumlah Kode Akses:</label><br>
+    <input type="number" name="kode_jumlah" required><br><br>
+
+    <label>Upload Final PDF Planner (opsional):</label><br>
+    <input type="file" name="final_pdf" accept=".pdf"><br><br>
+
+    <hr>
+    <h3>Upload Aset Builder</h3>
+
+    <!-- RING (khusus landscape) -->
+    <label>Ring Landscape:</label><br>
+    <input type="file" name="landscape_ring" multiple accept=".png,.svg"><br><br>
+
+    <!-- TAB -->
+    <label>Tab Portrait:</label><br>
+    <input type="file" name="portrait_tab" multiple accept=".png,.svg"><br><br>
+
+    <label>Tab Landscape:</label><br>
+    <input type="file" name="landscape_tab" multiple accept=".png,.svg"><br><br>
+
+    <!-- LAYOUT WEEKLY -->
+    <label>Layout Weekly Portrait (PNG atau SVG):</label><br>
+    <input type="file" name="portrait_layout_weekly" multiple accept=".png,.svg"><br><br>
+
+    <label>Layout Weekly Landscape (PNG atau SVG):</label><br>
+    <input type="file" name="landscape_layout_weekly" multiple accept=".png,.svg"><br><br>
+
+    <!-- LAYOUT DAILY -->
+    <label>Layout Daily Portrait (PNG atau SVG):</label><br>
+    <input type="file" name="portrait_layout_daily" multiple accept=".png,.svg"><br><br>
+
+    <label>Layout Daily Landscape (PNG atau SVG):</label><br>
+    <input type="file" name="landscape_layout_daily" multiple accept=".png,.svg"><br><br>
+
+    <hr>
+    <h3>Upload Halaman Bulanan (Monthly Pages)</h3>
+    <p><i>* Gunakan nama file <b>01.png</b> sampai <b>12.png</b> sesuai urutan bulan</i></p>
+
+    <!-- MONTHLY -->
+    <label>Monthly Portrait (Start Monday):</label><br>
+    <input type="file" name="portrait_monthly_monday" multiple accept=".png"><br><br>
+
+    <label>Monthly Portrait (Start Sunday):</label><br>
+    <input type="file" name="portrait_monthly_sunday" multiple accept=".png"><br><br>
+
+    <label>Monthly Landscape (Start Monday):</label><br>
+    <input type="file" name="landscape_monthly_monday" multiple accept=".png"><br><br>
+
+    <label>Monthly Landscape (Start Sunday):</label><br>
+    <input type="file" name="landscape_monthly_sunday" multiple accept=".png"><br><br>
+
+    <button type="submit">Upload</button>
+  </form>
+</body>
+</html>

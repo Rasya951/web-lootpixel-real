@@ -1,0 +1,20 @@
+<!-- templates/admin/codes.html -->
+<h1>🔐 Daftar Kode Akses</h1>
+<table border="1">
+  <tr>
+    <th>Kode</th>
+    <th>Produk ID</th>
+    <th>Status</th>
+    <th>Email</th>
+    <th>Dipakai?</th>
+  </tr>
+  {% for c in codes %}
+  <tr>
+    <td>{{ c.code }}</td>
+    <td>{{ c.product_id }}</td>
+    <td>{{ c.status }}</td>
+    <td>{{ c.user_email or '-' }}</td>
+    <td>{{ c.used_at.strftime('%Y-%m-%d %H:%M') if c.used_at else '-' }}</td>
+  </tr>
+  {% endfor %}
+</table>

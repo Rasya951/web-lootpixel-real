@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block title %}Planner Preview{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h2 class="holographic mb-3">📄 Final Planner Preview</h2>
+
+  {% if data %}
+    <ul class="mb-4">
+      <li><strong>Orientation:</strong> {{ data.orientation }}</li>
+
+      {% if data.orientation == 'landscape' and data.ring %}
+        <li><strong>Ring:</strong> {{ data.ring }}</li>
+      {% endif %}
+
+      <li><strong>Tab:</strong> {{ data.tab }}</li>
+      <li><strong>Weekly Layout:</strong> {{ data.weekly_layout }}</li>
+      <li><strong>Daily Layout:</strong> {{ data.daily_layout or 'None' }}</li>
+      <li><strong>Week Starts On:</strong> {{ data.start_day }}</li>
+    </ul>
+
+    <hr class="mb-4">
+
+    {% set prefix = data.product_id|string + '_' %}
+    {% set pdf_filename = data.product_id ~ '-' ~ data.orientation ~ '-' ~ (data.ring or '') ~ '-' ~ data.tab ~ '-' ~ data.weekly_layout ~ '-' ~ (data.daily_layout or 'none') ~ '-' ~ data.start_day ~ '.pdf' %}
+    {% set preview_filename = pdf_filename.replace('.pdf', '.png') %}
+
+    <h3 class="mb-2">Preview Image</h3>
+
+    <div class="flex flex-wrap gap-3">
+      {% if data.orientation == 'landscape' and data.ring %}
+        <div class="text-center">
+          <p><strong>Ring</strong></p>
+          <img src="{{ url_for('static', filename='assets/rings/' + prefix + 'ring_' + data.ring|lower + '.png') }}"
+               width="150" class="mb-2 rounded" alt="Ring">
+        </div>
+      {% endif %}
+
+      <div class="text-center">
+        <p><strong>Tab</strong></p>
+        <img src="{{ url_for('static', filename='assets/tabs/' + prefix + 'tab_' + data.tab|lower + '.png') }}"
+             width="150" class="mb-2 rounded" alt="Tab">
+      </div>
+
+      <div class="text-center">
+        <p><strong>Weekly Layout</strong></p>
+        <img src="{{ url_for('static', filename='assets/layouts/' + prefix + 'weekly_' + data.weekly_layout|lower + '.png') }}"
+             width="150" class="mb-2 rounded" alt="Weekly">
+      </div>
+
+      {% if data.daily_layout %}
+        <div class="text-center">
+          <p><strong>Daily Layout</strong></p>
+          <img src="{{ url_for('static', filename='assets/layouts/' + prefix + 'daily_' + data.daily_layout|lower + '.png') }}"
+               width="150" class="mb-2 rounded" alt="Daily">
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="mt-5 text-center">
+      <h4 class="mb-2">Generated Preview</h4>
+      <img src="{{ url_for('static', filename='previews/' + preview_filename) }}" class="rounded shadow" width="100%" style="max-width:600px;" alt="Preview PDF">
+    </div>
+
+    <div class="mt-4 text-center">
+      <a href="{{ url_for('main.download_file', filename=pdf_filename) }}" class="btn">⬇️ Download Your Planner</a>
+    </div>
+  {% else %}
+    <div class="alert alert-warning mt-4">
+      ⚠️ No data found. Please build your planner first.
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
